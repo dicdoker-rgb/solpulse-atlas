@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATLAS — Solana Liquidity Survival, Narrative Rotation &amp; Live Embed Studio</title>
+  <meta name="description" content="Empirical Solana market data journalism: DEX liquidity survival &amp; Paper-FDV fragility study, 4-quadrant narrative rotation graph, and live Substack/blog chart embeds powered by CoinGecko &amp; Solana RPC." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Compact Live Widget Root (Used exclusively when ?embed=1 is present) -->
+  <div id="embed-root" hidden></div>
+
+  <!-- Full Editorial Broadsheet Root -->
+  <div id="publication-root">
+    <header class="wire-bar">
+      <div class="wire-inner">
+        <div class="wire-metrics" id="wire-metrics">
+          <span><span class="wire-dot"></span>SOLANA MAINNET LIVE</span>
+          <span id="wire-epoch">EPOCH —</span>
+          <span id="wire-tps">NON-VOTE TPS —</span>
+          <span id="wire-sol">SOL —</span>
+          <span id="wire-pools">SAMPLE — POOLS</span>
+        </div>
+        <div class="wire-actions">
+          <a class="cg-badge-top" href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">
+            <span class="cg-badge-dot"></span>Data powered by CoinGecko ↗
+          </a>
+          <button type="button" class="btn-wire" id="btn-toggle-api">API Key (Optional)</button>
+          <button type="button" class="btn-wire" id="btn-refresh-live">↻ Refresh Telemetry</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="broadsheet">
+      <section class="masthead">
+        <div class="masthead-meta">
+          <span id="masthead-edition">EMPIRICAL SOLANA DISPATCH · ZERO-BUILD WEB EDITION</span>
+          <span id="masthead-timestamp">LOADING LIVE COINGECKO + SOLANA TELEMETRY…</span>
+          <span id="masthead-source-mode">PUBLIC V3 + ONCHAIN V2</span>
+        </div>
+        <h1 class="masthead-title">ATLAS</h1>
+        <p class="masthead-deck">
+          The Solana Market &amp; Liquidity Review — Measuring Exitable DEX Depth, Paper-FDV Fragility, and Cross-Sector Capital Rotation
+        </p>
+
+        <!-- Optional CoinGecko Pro / Analyst API Key Drawer -->
+        <div class="api-drawer" id="api-drawer" hidden>
+          <div>
+            <strong>CoinGecko API Routing (Optional):</strong> Works 100% live out-of-the-box without a key. Supply a Demo or Analyst/Pro key in <code>sessionStorage</code> for higher rate limits.
+          </div>
+          <div class="api-drawer-controls">
+            <select id="select-cg-tier" class="select-editorial" aria-label="CoinGecko Tier">
+              <option value="pro">Analyst / Pro (pro-api.coingecko.com)</option>
+              <option value="demo">Demo Key (api.coingecko.com)</option>
+            </select>
+            <input type="password" id="input-cg-key" class="input-editorial" placeholder="x-cg-pro-api-key..." autocomplete="off" />
+            <button type="button" class="btn-primary" id="btn-save-key">Apply &amp; Reload</button>
+            <button type="button" class="btn-secondary" id="btn-clear-key">Use Public Free</button>
+          </div>
+        </div>
+      </section>
+
+      <nav class="edition-nav" aria-label="Editorial Sections">
+        <div class="nav-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="survival" role="tab" aria-selected="true">
+            I. Liquidity Survival &amp; FDV Fragility Study
+          </button>
+          <button type="button" class="tab-btn" data-tab="rotation" role="tab" aria-selected="false">
+            II. Solana Narrative Rotation Quadrant
+          </button>
+          <button type="button" class="tab-btn" data-tab="studio" role="tab" aria-selected="false">
+            III. Live Embed &amp; Social Export Studio
+          </button>
+        </div>
+        <div class="nav-attribution">
+          Market &amp; Onchain Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a>
+        </div>
+      </nav>
+
+      <!-- ====================================================================
+           TAB I: SOLANA DEX LIQUIDITY SURVIVAL & FDV FRAGILITY STUDY
+           ==================================================================== -->
+      <section id="panel-survival" class="tab-panel">
+        <div class="kpi-ribbon" id="survival-kpis"></div>
+
+        <div class="story-grid">
+          <article class="editorial-box">
+            <div class="kicker">Data Story I · Empirical Microstructure</div>
+            <h2 class="story-headline" id="survival-headline">
+              How Much Headline Solana FDV Actually Sits Atop Exitable Pool Reserves?
+            </h2>
+            <div class="editorial-prose" id="survival-editorial">
+              <p>Synthesizing live CoinGecko Onchain pool cohorts and Solana Mainnet throughput…</p>
+            </div>
+            <div class="methodology-note">
+              <strong>Empirical Methodology:</strong> Sample merges live CoinGecko Onchain <code>/networks/solana/new_pools</code>, <code>/trending_pools</code>, and Raydium/Orca/Solana active DEX pools. <em>Paper-FDV Illusion Ratio</em> = <code>FDV_USD ÷ Reserve_In_USD</code>. Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a>.
+            </div>
+          </article>
+
+          <div class="chart-stack">
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Fig 1. The Longevity Survival Cliff &amp; Paper-FDV Multiple</h3>
+                <span class="chart-subtitle">Pool cohorts bucketed by on-chain creation timestamp</span>
+              </div>
+              <div id="chart-cohort-fragility"></div>
+              <div class="chart-footer">
+                <span>Green bar = share holding ≥$25K reserve · Crimson bar = drained &lt;$1K</span>
+                <span>Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></span>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Fig 2. Execution Flow vs. Resting Liquidity by Solana DEX</h3>
+                <span class="chart-subtitle">24h volume share (left) vs. pool reserve share (right)</span>
+              </div>
+              <div id="chart-venue-share"></div>
+              <div class="chart-footer">
+                <span>Turnover = 24h USD Volume ÷ Resting Pool Reserve USD</span>
+                <span>Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-grid">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="kicker" style="margin-bottom:2px;">Pool Microstructure &amp; On-Chain Mint Audit</div>
+                <h3 class="chart-title" id="spotlight-pool-title">Selected Pool 24h Hourly OHLCV</h3>
+              </div>
+              <button type="button" class="btn-secondary" id="btn-send-to-studio" style="padding:5px 10px;font-size:11.5px;">
+                Open in Embed Studio →
+              </button>
+            </div>
+            <div id="chart-pool-ohlcv"></div>
+            <div class="mint-audit-box" id="spotlight-mint-audit"></div>
+            <div class="chart-footer">
+              <span id="spotlight-pool-meta" class="mono">—</span>
+              <span>OHLCV powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a> · Mint via Solana RPC</span>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">Table 1. Live Sampled Solana Pool Fragility Ledger</h3>
+              <span class="chart-subtitle">Click any pool to inspect 24h OHLCV &amp; SPL mint authorities</span>
+            </div>
+            <div class="table-toolbar">
+              <div class="filter-pills" id="cohort-filter-pills">
+                <button type="button" class="pill-btn active" data-cohort="ALL">All Cohorts</button>
+                <button type="button" class="pill-btn" data-cohort="<24h">&lt;24h New</button>
+                <button type="button" class="pill-btn" data-cohort="1-7d">1–7d</button>
+                <button type="button" class="pill-btn" data-cohort="7-30d">7–30d</button>
+                <button type="button" class="pill-btn" data-cohort=">30d">&gt;30d Mature</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="max-height: 335px; overflow-y: auto;">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Pool / Venue</th>
+                    <th>Cohort</th>
+                    <th class="num">Reserve</th>
+                    <th class="num">24h Vol</th>
+                    <th class="num">FDV / Res</th>
+                    <th>Diagnosis</th>
+                  </tr>
+                </thead>
+                <tbody id="pool-ledger-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB II: SOLANA NARRATIVE ROTATION QUADRANT (RRG)
+           ==================================================================== -->
+      <section id="panel-rotation" class="tab-panel" hidden>
+        <div class="kpi-ribbon" id="rotation-kpis"></div>
+
+        <div class="rotation-layout">
+          <div class="chart-card">
+            <div class="chart-header">
+              <div>
+                <div class="kicker" style="margin-bottom:2px;">Data Story II · Cross-Sector Capital Flow</div>
+                <h3 class="chart-title">Fig 3. Solana Relative Rotation Quadrant (vs. SOL 7d Benchmark)</h3>
+              </div>
+              <div class="filter-pills" id="sector-filter-pills"></div>
+            </div>
+            <div id="chart-rotation-quadrant"></div>
+            <div class="chart-footer">
+              <span>Bubble area ∝ log₁₀(Market Cap) · Click any token bubble to inspect relative alpha</span>
+              <span>Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer">CoinGecko</a></span>
+            </div>
+          </div>
+
+          <div class="chart-stack">
+            <article class="editorial-box">
+              <div class="kicker">Rotation Dispatch</div>
+              <h3 class="story-headline" style="font-size:22px;">Where Solana Marginal Volume Is Accelerating</h3>
+              <p id="rotation-editorial-summary" style="font-family:var(--font-serif);font-size:16px;margin:0 0 12px;"></p>
+              <div id="selected-token-card" class="mint-audit-box" style="grid-template-columns:1fr 1fr;"></div>
+            </article>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Table 2. Sub-Sector Rotation Scorecard</h3>
+              </div>
+              <div class="table-wrap">
+                <table class="editorial-table">
+                  <thead>
+                    <tr>
+                      <th>Sector</th>
+                      <th class="num">Assets</th>
+                      <th class="num">Avg 7d vs SOL</th>
+                      <th class="num">24h Vol</th>
+                      <th>Regime</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sector-scorecard-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           TAB III: SHAREABLE MEDIA TOOL — LIVE EMBED & SOCIAL EXPORT STUDIO
+           ==================================================================== -->
+      <section id="panel-studio" class="tab-panel" hidden>
+        <div class="studio-grid">
+          <div class="chart-stack">
+            <div class="chart-card">
+              <div class="kicker">Shareable Media Tool · Live Iframe &amp; High-DPI Card</div>
+              <h2 class="story-headline" style="font-size:24px;margin-bottom:8px;">
+                Embed Live Solana Charts in Substack, Ghost, or Mirror — Or Export Research PNGs
+              </h2>
+              <p style="margin:0 0 14px;color:var(--ink-secondary);font-size:13.5px;">
+                Every <code>?embed=1</code> widget queries CoinGecko &amp; GeckoTerminal live when readers open your article, keeping charts current long after publication.
+              </p>
+
+              <div class="studio-controls">
+                <div>
+                  <label class="field-label" for="studio-view-select">Embed Widget Mode</label>
+                  <select id="studio-view-select" class="select-editorial" style="width:100%;">
+                    <option value="pool">Live Pool OHLCV + Paper-FDV Gauge</option>
+                    <option value="rotation">Solana 4-Quadrant Narrative Rotation</option>
+                    <option value="fragility">Cohort Survival &amp; FDV Fragility Study</option>
+                  </select>
+                </div>
+                <div id="studio-pool-picker-wrap">
+                  <label class="field-label" for="studio-pool-select">Target Solana Pool</label>
+                  <select id="studio-pool-select" class="select-editorial" style="width:100%;"></select>
+                </div>
+              </div>
+
+              <label class="field-label" for="studio-iframe-code">Copy-Paste Live HTML Embed Snippet (<code>?embed=1</code>)</label>
+              <textarea id="studio-iframe-code" class="code-snippet" rows="3" readonly></textarea>
+
+              <div class="btn-row">
+                <button type="button" class="btn-primary" id="btn-copy-iframe">Copy &lt;iframe&gt; Snippet</button>
+                <button type="button" class="btn-secondary" id="btn-open-embed-tab">Open Live ?embed=1 URL ↗</button>
+                <button type="button" class="btn-secondary" id="btn-download-png">⬇ Download High-DPI PNG Card</button>
+                <button type="button" class="btn-secondary" id="btn-copy-markdown">Copy Full Markdown Newsletter</button>
+              </div>
+              <div id="studio-copy-status" class="mono" style="margin-top:8px;font-size:12px;color:var(--emerald);min-height:18px;"></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Auto-Synthesized 5-Post X (Twitter) Research Thread</h3>
+                <button type="button" class="btn-primary" id="btn-copy-thread" style="padding:5px 11px;font-size:12px;">
+                  Copy 5-Post Thread
+                </button>
+              </div>
+              <div id="studio-thread-list" class="thread-list"></div>
+            </div>
+          </div>
+
+          <div class="chart-stack">
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Live <code>?embed=1</code> Newsletter Widget Preview</h3>
+                <span class="chart-subtitle">Rendered inside a real sandboxed <code>&lt;iframe&gt;</code></span>
+              </div>
+              <iframe id="studio-live-iframe" class="embed-iframe-preview" height="350" title="Live Embed Preview"></iframe>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">1200×675 High-DPI Research Card Canvas (PNG Export)</h3>
+                <span class="chart-subtitle">Includes mandatory CoinGecko attribution watermark</span>
+              </div>
+              <canvas id="studio-export-canvas" class="export-canvas-preview" width="1200" height="675"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div>
+          <strong>ATLAS — Solana Market &amp; Liquidity Review</strong> · Open-Source Data Journalism &amp; Live Chart Studio (`cli/atlas-report.mjs` + `?embed=1`).
+        </div>
+        <div>
+          Market &amp; DEX Pool Data powered by <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer"><strong>CoinGecko</strong></a> (<a href="https://brand.coingecko.com/resources/attribution-guide" target="_blank" rel="noopener noreferrer">Attribution Guide</a>) · On-chain telemetry via Solana Mainnet RPC.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
